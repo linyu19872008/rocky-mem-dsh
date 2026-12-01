@@ -4,6 +4,15 @@ All notable changes to this project are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.4] - 2026-12-01
+
+### Fixed
+
+- **DSH attribution reaches the server.** REST `context`/`search`/`doctor`
+  requests now carry `X-Rocky-Agent: dsh` and `X-Rocky-Session`, so the server's
+  audit, Activity page and distinct-agent corroboration can tell DSH apart from
+  other clients.
+
 ## [0.1.3] - 2026-11-27
 
 `0.1.2` was prepared but never published; it ships here.
