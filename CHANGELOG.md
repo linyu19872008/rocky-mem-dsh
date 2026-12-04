@@ -4,6 +4,20 @@ All notable changes to this project are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.0] - 2026-12-04
+
+### Changed
+
+- Release roll-up for the DSH audit-identity work: REST calls carry
+  `X-Rocky-Surface: http`, the plugin component version and `X-Rocky-Tool`;
+  `mem_context` is injected on `resume`/`compact` with per-session deduplication.
+- CI uses `softprops/action-gh-release` v3.0.5 for more reliable release reruns
+  and overlapping asset glob handling.
+
+### Fixed
+
+- Avoid duplicate standing-context injection within the same session.
+
 ## [0.1.5] - 2026-12-04
 
 ### Fixed

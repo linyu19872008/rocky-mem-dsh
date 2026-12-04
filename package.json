@@ -1,6 +1,6 @@
 {
   "name": "rocky-mem-dsh",
-  "version": "0.1.5",
+  "version": "0.2.0",
   "description": "rocky-mem for DeepSeek Harness: session-start context injection, task-time retrieval, and the portable rocky-mem skill.",
   "type": "module",
   "main": "./lib/index.js",
