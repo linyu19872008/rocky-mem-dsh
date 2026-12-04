@@ -55,7 +55,7 @@ function makeAgent({ parent = false } = {}) {
 const config = {
   endpoint: 'http://127.0.0.1:7432',
   tokenFile: '',
-  inject: { enabled: true, onSources: ['startup', 'clear'], budgetTokens: 200, timeoutMs: 50 },
+  inject: { enabled: true, onSources: ['startup', 'resume', 'clear', 'compact'], budgetTokens: 200, timeoutMs: 50 },
   preStep: { enabled: false, budgetTokens: 200, minPromptChars: 12, timeoutMs: 50 },
 };
 
@@ -100,13 +100,13 @@ test('startup session receives a tagged pack', async () => {
   assert.match(injected[0].id, /^[0-9a-f-]{36}$/);
 });
 
-test('resume and subagent sessions are skipped', async () => {
+test('resume sessions inject; subagent sessions are skipped', async () => {
   stubDaemon();
   const { ctx, hooks } = makeCtx();
   apply(ctx, config);
   const resumed = makeAgent();
   await hooks['agent/created']({ agent: resumed.agent, source: 'resume' });
-  assert.equal(resumed.injected.length, 0);
+  assert.equal(resumed.injected.length, 1);
 
   const child = makeAgent({ parent: true });
   await hooks['agent/created']({ agent: child.agent, source: 'startup' });

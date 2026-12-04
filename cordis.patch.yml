@@ -22,7 +22,7 @@
         inject:
           enabled: true
           # SessionStartSource values that receive the standing pack.
-          onSources: [startup, clear]
+          onSources: [startup, resume, clear, compact]
           budgetTokens: 500
           timeoutMs: 150
         preStep:

@@ -4,6 +4,16 @@ All notable changes to this project are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.5] - 2026-12-04
+
+### Fixed
+
+- **Audit identity carries transport and version.** REST calls now send
+  `X-Rocky-Surface: http`, `X-Rocky-Client-Version` from the plugin package, and
+  `X-Rocky-Tool` (`mem_context`/`mem_search`) alongside the existing agent and
+  session headers. Audit rows can now show DSH as `dsh / http / 0.1.5` instead of
+  `unknown` and an empty version.
+
 ## [0.1.4] - 2026-12-01
 
 ### Fixed
