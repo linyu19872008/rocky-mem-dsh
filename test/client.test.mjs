@@ -1,6 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
 import { RockyClient } from '../lib/client.js';
+
+const pkg = JSON.parse(await readFile(new URL('../package.json', import.meta.url), 'utf8'));
 
 test('REST requests carry DSH agent and session headers', async () => {
   const realFetch = globalThis.fetch;
@@ -17,10 +20,16 @@ test('REST requests carry DSH agent and session headers', async () => {
     await client.context({ cwd: '/tmp', budgetTokens: 10, timeoutMs: 1000, sessionId: 'session-a' });
     assert.equal(seen.init.headers['x-rocky-agent'], 'dsh');
     assert.equal(seen.init.headers['x-rocky-session'], 'session-a');
+    assert.equal(seen.init.headers['x-rocky-surface'], 'http');
+    assert.equal(seen.init.headers['x-rocky-client-version'], pkg.version);
+    assert.equal(seen.init.headers['x-rocky-tool'], 'mem_context');
 
     await client.search({ query: 'q', cwd: '/tmp', budgetTokens: 10, timeoutMs: 1000, sessionId: 'session-b' });
     assert.equal(seen.init.headers['x-rocky-agent'], 'dsh');
     assert.equal(seen.init.headers['x-rocky-session'], 'session-b');
+    assert.equal(seen.init.headers['x-rocky-surface'], 'http');
+    assert.equal(seen.init.headers['x-rocky-client-version'], pkg.version);
+    assert.equal(seen.init.headers['x-rocky-tool'], 'mem_search');
   } finally {
     globalThis.fetch = realFetch;
   }
