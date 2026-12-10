@@ -3,7 +3,7 @@
 # Two entries, one install:
 #   1. rockymem-runtime  — the Host plugin: session-start injection,
 #                          optional pre-step retrieval, skill registration.
-#   2. mcp-rockymem      — the MCP client that exposes rocky-mem's six tools.
+#   2. mcp-rockymem      — the MCP client that exposes rocky-mem's seven tools.
 #
 # The runtime talks to rocky-mem over its public REST contract
 # (GET /api/v1/doctor, POST /api/v1/context, POST /api/v1/search).
@@ -31,6 +31,9 @@
           budgetTokens: 400
           minPromptChars: 12
           timeoutMs: 200
+        rating:
+          # One short next-request nudge after the first experience read.
+          enabled: true
 
     # stdio needs no secret in configuration: `rockymem mcp` reads the token
     # file itself and proxies to a running daemon. Switch to HTTP when the

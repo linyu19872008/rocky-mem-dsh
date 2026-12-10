@@ -7,8 +7,8 @@ Engineering experience ledger for DeepSeek Harness.
 - **Standing context at session start.** Each new session receives your
   preferences and pinned lessons for the current working directory, in a
   `<rockymem-context>` block, before the first turn.
-- **Six tools** under `mcp__rockymem__*`: `mem_context`, `mem_search`,
-  `mem_get`, `mem_record`, `mem_remember`, `mem_feedback`.
+- **Seven tools** under `mcp__rockymem__*`: `mem_context`, `mem_search`,
+  `mem_get`, `mem_record`, `mem_remember`, `mem_rate`, `mem_feedback`.
 - **The `rocky-mem` skill**, so the agent knows when to consult the ledger and
   when a recorded lesson must not be applied.
 - **A ledger, not a log.** Entries carry evidence, a confidence, and an
@@ -20,7 +20,7 @@ Engineering experience ledger for DeepSeek Harness.
 | Entry | Kind | Role |
 |---|---|---|
 | `rockymem-runtime` | Host plugin | injects context on `agent/created`; optional retrieval on `agent/pre-step`; serves the skill; registers `/rockymem` |
-| `mcp-rockymem` | MCP client | exposes the six `mem_*` tools over stdio |
+| `mcp-rockymem` | MCP client | exposes the seven `mem_*` tools over stdio |
 
 The plugin talks to a running `rockymem serve` over its public REST contract
 (`GET /api/v1/doctor`, `POST /api/v1/context`, `POST /api/v1/search`). It never
@@ -36,6 +36,7 @@ reads the database, never shells out, and has no runtime dependencies.
 | `inject.budgetTokens` | `500` | pack ceiling |
 | `inject.timeoutMs` | `150` | hard per-call budget |
 | `preStep.enabled` | `false` | task-time retrieval before the first step |
+| `rating.enabled` | `true` | one rating nudge after the first experience read; asks for the one-line receipt |
 
 Overrides live in the profile's `cordis.patch.yml`, keyed by entry id.
 
