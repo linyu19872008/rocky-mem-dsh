@@ -5,7 +5,7 @@
 ## 你会得到什么
 
 - **会话启动时的常驻上下文。** 每个新会话在第一轮对话前，都会收到当前工作目录的偏好与置顶经验，包在 `<rockymem-context>` 块里。
-- **六个工具**，命名空间 `mcp__rockymem__*`：`mem_context`、`mem_search`、`mem_get`、`mem_record`、`mem_remember`、`mem_feedback`。
+- **七个工具**，命名空间 `mcp__rockymem__*`：`mem_context`、`mem_search`、`mem_get`、`mem_record`、`mem_remember`、`mem_rate`、`mem_feedback`。
 - **`rocky-mem` 技能**：让 agent 知道什么时候该查台账，以及某条经验在什么条件下不该用。
 - **台账，不是日志。** 条目带证据、置信度和 `invalid_when` 边界；矛盾会以"有争议"成对保留，直到人来裁定。
 
@@ -14,7 +14,7 @@
 | 条目 | 类型 | 作用 |
 |---|---|---|
 | `rockymem-runtime` | Host 插件 | 在 `agent/created` 注入上下文；可选地在 `agent/pre-step` 检索；提供技能与 `/rockymem` 命令 |
-| `mcp-rockymem` | MCP 客户端 | 用 stdio 暴露六个 `mem_*` 工具 |
+| `mcp-rockymem` | MCP 客户端 | 用 stdio 暴露七个 `mem_*` 工具 |
 
 插件通过守护进程的公开 REST 契约通信（`GET /api/v1/doctor`、`POST /api/v1/context`、`POST /api/v1/search`）。它不读数据库、不调用 shell、没有运行时依赖。
 
@@ -28,6 +28,7 @@
 | `inject.budgetTokens` | `500` | 单个上下文包上限 |
 | `inject.timeoutMs` | `150` | 单次调用硬超时 |
 | `preStep.enabled` | `false` | 首步之前的任务检索 |
+| `rating.enabled` | `true` | 首次读到经验后提示一次评分 |
 
 覆盖项写在 profile 的 `cordis.patch.yml` 里，按条目 id 定位。
 

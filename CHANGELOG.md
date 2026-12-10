@@ -4,6 +4,16 @@ All notable changes to this project are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.3.0] - 2026-12-10
+
+### Added
+
+- **Rating nudge.** Watches `mem_search`, `mem_get`, `mem_rate` and `mem_record`
+  tool calls. After the first experience read it attaches one short
+  next-request reminder to score the used experience 0.0–10.0; `mem_rate` clears
+  the pending UID. `mem_record` gets one final reminder for unrated reads. The
+  nudge is disabled with `rating.enabled: false`.
+
 ## [0.2.0] - 2026-12-04
 
 ### Changed

@@ -72,7 +72,7 @@ test('registers both hooks and the skill provider', () => {
   stubDaemon();
   const { ctx, hooks, providers } = makeCtx();
   apply(ctx, config);
-  assert.deepEqual(Object.keys(hooks).sort(), ['agent/created', 'agent/pre-step']);
+  assert.deepEqual(Object.keys(hooks).sort(), ['agent/created', 'agent/pre-step', 'tools/post-execute']);
   assert.equal(providers.length, 1);
 });
 
