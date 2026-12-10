@@ -32,6 +32,8 @@ and gets out of the way the rest of the time.
 - **Context before the first turn.** Preferences and pinned lessons for the
   working directory arrive as one tagged block — no tool call, no prompt.
 - **Seven tools** (`mcp__rockymem__*`) for search, write, read, feedback, rating.
+- **A visible rating receipt.** After a used experience is rated, the nudge asks
+  the agent to append the server's one-line `receipt.summary`.
 - **The `rocky-mem` skill**, so the agent knows when a recorded lesson must
   *not* be applied.
 - **Silent degradation**: if the ledger is down, the session is unaffected.

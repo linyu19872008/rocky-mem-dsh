@@ -36,7 +36,7 @@ reads the database, never shells out, and has no runtime dependencies.
 | `inject.budgetTokens` | `500` | pack ceiling |
 | `inject.timeoutMs` | `150` | hard per-call budget |
 | `preStep.enabled` | `false` | task-time retrieval before the first step |
-| `rating.enabled` | `true` | one rating nudge after the first experience read |
+| `rating.enabled` | `true` | one rating nudge after the first experience read; asks for the one-line receipt |
 
 Overrides live in the profile's `cordis.patch.yml`, keyed by entry id.
 

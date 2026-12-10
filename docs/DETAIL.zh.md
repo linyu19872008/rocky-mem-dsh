@@ -28,7 +28,7 @@
 | `inject.budgetTokens` | `500` | 单个上下文包上限 |
 | `inject.timeoutMs` | `150` | 单次调用硬超时 |
 | `preStep.enabled` | `false` | 首步之前的任务检索 |
-| `rating.enabled` | `true` | 首次读到经验后提示一次评分 |
+| `rating.enabled` | `true` | 首次读到经验后提示一次评分，并要求输出一行 receipt |
 
 覆盖项写在 profile 的 `cordis.patch.yml` 里，按条目 id 定位。
 

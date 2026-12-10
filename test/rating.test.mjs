@@ -33,6 +33,7 @@ test('first experience read adds one rating nudge', async () => {
   );
   assert.equal(first.additionalContexts.length, 1);
   assert.match(first.additionalContexts[0].content[0].text, /mem_rate/);
+  assert.match(first.additionalContexts[0].content[0].text, /receipt\.summary/);
 
   const second = await nudger.postExecute(
     exec('mcp__rockymem__mem_search'),
