@@ -4,6 +4,20 @@ All notable changes to this project are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.3.1] - 2026-12-10
+
+### Added
+
+- **Market release automation.** A successful npm release now dispatches
+  Awesome DSH Plugin's targeted `build-site` workflow for this repository and
+  polls the public catalog until the new version is visible. The dispatch needs
+  an `AWESOME_DISPATCH_TOKEN` repository secret with Actions write access to
+  `awesome-dsh-plugin/awesome-dsh-plugin`; without it the release warns and
+  skips the refresh.
+- **Catalog drift issue.** `market-sync` now opens or comments on a tracking
+  issue when the curated catalog or jsDelivr index lags the published npm
+  version, instead of only emitting a warning.
+
 ## [0.3.0] - 2026-12-10
 
 ### Added

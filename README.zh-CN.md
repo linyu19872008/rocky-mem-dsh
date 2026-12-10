@@ -135,6 +135,14 @@ MCP 条目默认走 **stdio**：`rockymem mcp` 自己读 token 文件并代理�
 
 HTTP 传输是无状态的；`GET /mcp` 按设计返回 `405`。
 
+## 发布自动化
+
+推送 `v*` tag 会发布 npm 包并创建 GitHub Release。配置
+`AWESOME_DISPATCH_TOKEN`（对 `awesome-dsh-plugin/awesome-dsh-plugin` 有
+Actions 写权限的 fine-grained token）后，workflow 还会触发 catalog 的单仓库
+`build-site`，并等待 `awesome-dsh-plugin.com/plugins.json` 显示新版本。没有
+secret 时仍会发布，但只打印警告；请手动刷新 catalog，或在下次发布前补上 secret。
+
 ## 失败行为
 
 记忆服务挂掉，绝不能把会话拖垮。

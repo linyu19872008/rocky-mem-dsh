@@ -156,6 +156,16 @@ not spawn a child process per client:
 
 The HTTP transport is stateless; `GET /mcp` answers `405` by design.
 
+## Release automation
+
+Pushing a `v*` tag publishes the npm package and creates the GitHub release.
+When `AWESOME_DISPATCH_TOKEN` is configured (fine-grained token with Actions
+write on `awesome-dsh-plugin/awesome-dsh-plugin`), the workflow also dispatches
+that catalog's targeted `build-site` run and waits until
+`awesome-dsh-plugin.com/plugins.json` advertises the new version. Without the
+secret, the release still ships but prints a warning; refresh the catalog
+manually or add the secret before the next release.
+
 ## Failure behaviour
 
 A memory service that is down must never slow a session down.

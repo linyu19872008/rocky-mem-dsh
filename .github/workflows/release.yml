@@ -14,6 +14,7 @@ jobs:
     # env value and branch on that instead.
     env:
       NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+      AWESOME_TOKEN: ${{ secrets.AWESOME_DISPATCH_TOKEN }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
@@ -61,3 +62,42 @@ jobs:
         uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3
         with:
           generate_release_notes: true
+
+      - name: Dispatch Awesome catalog refresh
+        if: env.NPM_TOKEN != '' && env.AWESOME_TOKEN != ''
+        run: |
+          set -euo pipefail
+          curl -fsS -X POST             -H "Authorization: Bearer $AWESOME_TOKEN"             -H "Accept: application/vnd.github+json"             -H "X-GitHub-Api-Version: 2022-11-28"             https://api.github.com/repos/awesome-dsh-plugin/awesome-dsh-plugin/actions/workflows/build-site.yml/dispatches             -d '{"ref":"main","inputs":{"target_repo":"linyu19872008/rocky-mem-dsh"}}'
+          echo "dispatched Awesome build-site for rocky-mem-dsh"
+
+      - name: Note missing Awesome dispatch token
+        if: env.AWESOME_TOKEN == ''
+        run: echo "::warning::AWESOME_DISPATCH_TOKEN is unset; Awesome catalog was not refreshed. Add a fine-grained token with Actions write on awesome-dsh-plugin/awesome-dsh-plugin."
+
+      - name: Verify Awesome catalog version
+        if: env.NPM_TOKEN != '' && env.AWESOME_TOKEN != ''
+        run: |
+          set -euo pipefail
+          version="$(node -p "require('./package.json').version")"
+          for attempt in $(seq 1 30); do
+            actual="$(curl -fsS --max-time 20 https://awesome-dsh-plugin.com/plugins.json 2>/dev/null | node -e '
+              let s="";
+              process.stdin.on("data", d => s += d).on("end", () => {
+                try {
+                  const j = JSON.parse(s);
+                  const list = Array.isArray(j) ? j : (j.plugins || []);
+                  const hit = list.find(p => p.name === "rocky-mem-dsh");
+                  process.stdout.write(hit?.version || "absent");
+                } catch {
+                  process.stdout.write("parse-error");
+                }
+              });
+            ' || echo fetch-error)"
+            echo "catalog attempt $attempt: $actual (wanted $version)"
+            if [ "$actual" = "$version" ]; then
+              exit 0
+            fi
+            sleep 30
+          done
+          echo "::error::Awesome catalog did not reach $version within 15 minutes"
+          exit 1

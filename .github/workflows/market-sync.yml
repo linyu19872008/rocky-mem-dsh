@@ -23,6 +23,7 @@ jobs:
           node-version: '22'
 
       - name: Compare published version with catalog entries
+        id: check
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -49,6 +50,10 @@ jobs:
           catalog="$(fetch_version https://awesome-dsh-plugin.com/plugins.json)"
           index="$(fetch_version https://cdn.jsdelivr.net/npm/dsh-plugin-catalog/index.json)"
           echo "npm=$npm_version package.json=$local_version catalog=$catalog index=$index"
+          echo "npm=$npm_version" >> "$GITHUB_OUTPUT"
+          echo "local=$local_version" >> "$GITHUB_OUTPUT"
+          echo "catalog=$catalog" >> "$GITHUB_OUTPUT"
+          echo "index=$index" >> "$GITHUB_OUTPUT"
 
           if [ "$npm_version" = "missing" ]; then
             echo "::error::$name is not published on npm yet"
@@ -58,8 +63,27 @@ jobs:
             echo "::error::package.json $local_version does not match npm $npm_version"
             exit 1
           fi
+          drift=0
           if [ "$catalog" = "absent" ] || [ "$index" = "absent" ]; then
             echo "::warning::$name is not listed in the curated catalog yet; open the listing PR"
+            drift=1
           elif [ "$catalog" != "$npm_version" ] || [ "$index" != "$npm_version" ]; then
             echo "::warning::catalog=$catalog index=$index npm=$npm_version (catalog CI may lag a day)"
+            drift=1
+          fi
+          echo "drift=$drift" >> "$GITHUB_OUTPUT"
+
+      - name: Open or update catalog drift issue
+        if: always() && steps.check.outputs.drift == '1'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          title="Market catalog drift: rocky-mem-dsh"
+          body="$(printf 'npm=%s\npackage.json=%s\ncatalog=%s\njsdelivr-index=%s\n\nRun the Awesome target refresh or wait for the next build-site run.' "${{ steps.check.outputs.npm }}" "${{ steps.check.outputs.local }}" "${{ steps.check.outputs.catalog }}" "${{ steps.check.outputs.index }}")"
+          existing="$(gh issue list --state open --search "$title in:title" --json number --jq '.[0].number // empty')"
+          if [ -n "$existing" ]; then
+            gh issue comment "$existing" --body "$body"
+          else
+            gh issue create --title "$title" --body "$body"
           fi
